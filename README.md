@@ -1,5 +1,14 @@
 # Forge — local iPhone gym tracker
 
+<details>
+<summary>Meet the Workshop mascot 🐾</summary>
+
+![Illustrated brindle Workshop dog, forge-ios mascot](docs/workshop-mascot.gif)
+
+[More project mascots at Rui’s Workshop](https://rui-dog-portfolio.joseruiacosta.chatgpt.site).
+
+</details>
+
 A native SwiftUI gym tracker for iOS 17+. Track weights, repetitions, sets, and notes with an editable Push/Pull/Legs/Upper/Lower weekly program. The interface is English, weights are in kilograms, and weeks start on Sunday.
 
 Version **0.0.3** adds history-based 5/3/1 prescriptions and local Markdown history import. It retains the saved-template behavior ported the saved-template population behavior from [Forge Android 0.0.2](https://github.com/RuiCostafrg/forge-android/commit/b10917e7fb116f8ad047e04fd2e8dd0714a4f611).
