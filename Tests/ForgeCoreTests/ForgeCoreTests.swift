@@ -76,6 +76,44 @@ final class ForgeCoreTests: XCTestCase {
         XCTAssertEqual(session.volume, 0)
         XCTAssertEqual(session.completedSets, 0)
     }
+    func testWarmupOnlyFinishPolicyMatchesLeanModel() throws {
+        struct Fixture: Decodable {
+            struct Entry: Decodable {
+                let done: Bool
+                let positiveReps: Bool
+                let warmup: Bool
+                let units: Int
+            }
+            struct Case: Decodable {
+                let exercises: [[Entry]]
+                let expectedFinish: Bool
+                let expectedWorkingSets: Int
+                let expectedVolumeUnits: Int
+            }
+            let comment: String
+            let cases: [Case]
+        }
+        let url = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent("docs/proofs/finish_policy_cases.json")
+        let fixture = try JSONDecoder().decode(Fixture.self, from: Data(contentsOf: url))
+        XCTAssertGreaterThanOrEqual(fixture.cases.count, 14)
+        for testCase in fixture.cases {
+            let exercises = testCase.exercises.enumerated().map { index, sets in
+                Exercise(name: "Exercise \(index)", sets: sets.map { entry in
+                    LiftSet(weight: Double(entry.units), reps: entry.positiveReps ? 1 : 0,
+                            completed: entry.done, warmup: entry.warmup)
+                })
+            }
+            let session = Session(exercises: exercises)
+            XCTAssertEqual(session.canFinish, testCase.expectedFinish)
+            XCTAssertEqual(session.completedSets, testCase.expectedWorkingSets)
+            XCTAssertEqual(session.volume, Double(testCase.expectedVolumeUnits), accuracy: 0.0001)
+        }
+    }
+
     func testVolumeAndEstimatedMaxExcludeWarmupsAndIncompleteSets() {
         let exercise = Exercise(name: "Bench press", sets: [
             LiftSet(weight: 100, reps: 5, completed: true),
