@@ -65,6 +65,17 @@ final class ForgeCoreTests: XCTestCase {
         XCTAssertEqual(sessions[0].exercises.count, 2)
         XCTAssertNil(sessions[1].sourceDate)
     }
+    func testCanFinishWithCompletedWarmupAndPositiveReps() {
+        var session = Session(exercises: [Exercise(name: "Bench press", sets: [
+            LiftSet(weight: 20, reps: 0, completed: true, warmup: true),
+            LiftSet(weight: 40, reps: 5, warmup: true)
+        ])])
+        XCTAssertFalse(session.canFinish)
+        session.exercises[0].sets[1].completed = true
+        XCTAssertTrue(session.canFinish)
+        XCTAssertEqual(session.volume, 0)
+        XCTAssertEqual(session.completedSets, 0)
+    }
     func testVolumeAndEstimatedMaxExcludeWarmupsAndIncompleteSets() {
         let exercise = Exercise(name: "Bench press", sets: [
             LiftSet(weight: 100, reps: 5, completed: true),

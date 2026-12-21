@@ -71,7 +71,7 @@ struct SessionEditor: View {
                 .confirmationDialog("Delete this session permanently?", isPresented: $deleteConfirmation, titleVisibility: .visible) {
                     Button("Delete session", role: .destructive) { deleted = true; store.delete(draft.id); elapsedRecorded = true; dismiss() }
                 } message: { Text("This removes the session and its sets from your phone.") }
-                .alert("Log a set first", isPresented: $finishError) { Button("OK", role: .cancel) {} } message: { Text("Complete at least one working set with a positive rep count before finishing.") }
+                .alert("Log a set first", isPresented: $finishError) { Button("OK", role: .cancel) {} } message: { Text("Complete at least one set with a positive rep count before finishing.") }
         }
     }
     private var sessionHeader: some View {
@@ -132,7 +132,7 @@ struct SessionEditor: View {
         elapsedRecorded = true
     }
     private func finish() {
-        guard draft.exercises.flatMap(\.sets).contains(where: { $0.completed && !$0.warmup && $0.reps > 0 }) else { finishError = true; return }
+        guard draft.canFinish else { finishError = true; return }
         recordElapsed(); draft.restEndsAt = nil; draft.finished = true; store.save(draft)
     }
 }
