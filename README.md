@@ -1,3 +1,5 @@
+![forge-ios banner](assets/readme-banner.svg)
+
 # Forge — local iPhone gym tracker
 
 **Keep your training log on your iPhone.** Start from a saved workout, record what you actually lifted, and let your last completed main lift inform the next 5/3/1 session. No account or server is required.
