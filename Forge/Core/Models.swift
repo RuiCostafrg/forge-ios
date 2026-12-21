@@ -59,6 +59,11 @@ struct Session: Identifiable, Codable, Equatable, Sendable {
     var displayTitle: String { title.isEmpty ? split.rawValue + " session" : title }
     var volume: Double { exercises.reduce(0) { $0 + $1.volume } }
     var completedSets: Int { exercises.flatMap(\.sets).filter { $0.completed && !$0.warmup && $0.reps > 0 }.count }
+    var canFinish: Bool {
+        exercises.contains { exercise in
+            exercise.sets.contains { $0.completed && $0.reps > 0 }
+        }
+    }
 }
 
 struct ProgramDay: Identifiable, Codable, Equatable, Sendable {
